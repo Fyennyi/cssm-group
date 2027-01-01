@@ -23,6 +23,7 @@ export default function Header() {
           <Link onClick={closeMenu} href="/#about">{t('section2-title')}</Link>
           <Link onClick={closeMenu} href="/#services">{t('section4-title')}</Link>
           <Link onClick={closeMenu} href="/#portfolio">{t('section5-title')}</Link>
+          <Link onClick={closeMenu} href="/#projects">{t('projects-nav')}</Link>
           <Link onClick={closeMenu} href="/#contact">{t('footer-contacts')}</Link>
         </nav>
         <details className="languageSwitcher" ref={details}>

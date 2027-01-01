@@ -137,6 +137,48 @@ p { margin-bottom: 1rem; max-width: 68ch; }
 .project div { align-self: end; padding: 2rem; }
 .project:hover h3 { text-decoration: underline; }
 
+/* проєкти: тут колір дають самі проєкти */
+.show { background: #0d0c0f; color: #fff; }
+.show h3 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem; }
+.show p { font-size: 1.125rem; max-width: 46ch; }
+.show ::selection { background: #fff; color: #000; }
+.showHead { padding-block: clamp(3.5rem, 8vw, 6rem) 2rem; }
+.showHead h2 { font-size: clamp(2.2rem, 7vw, 5rem); max-width: 14ch; margin-bottom: 1rem; }
+.show img { display: block; }
+.pill { display: inline-block; padding: .85rem 1.75rem; border-radius: var(--pill); background: var(--on, #fff); color: var(--onText, #000); font-weight: 600; text-decoration: none; }
+.pill:hover { text-decoration: underline; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+
+.trypArt img { width: 100%; max-height: 88vh; object-fit: cover; }
+.trypBody { background: #ff5a36; color: #140804; padding-block: clamp(3rem, 7vw, 5.5rem); --on: #140804; --onText: #fff; }
+.tryp h3 { font-size: clamp(2.6rem, 12vw, 9rem); letter-spacing: -.03em; line-height: 1; }
+.show .trypPitch { font-size: clamp(1.2rem, 2.4vw, 1.75rem); line-height: 1.45; max-width: 36ch; font-weight: 500; margin-bottom: 2rem; }
+.trypShot { width: 100%; height: auto; margin-block: clamp(1rem, 3vw, 2.5rem); }
+.trypRepos { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 1.5rem; padding-top: 2rem; }
+.trypRepos li { border-top: 3px solid; padding-top: .75rem; line-height: 1.4; }
+.trypRepos a { display: block; font-weight: 700; margin-bottom: .25rem; }
+
+.scene { overflow: hidden; }
+.sceneSplit { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 3rem 4rem; align-items: center; padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+
+.scene-medcore { background: #1f4fe0; }
+.stack { display: grid; grid-template-columns: repeat(10, 1fr); }
+.stack img { width: 100%; border-radius: 12px; box-shadow: 0 24px 48px rgb(0 10 60 / .45); }
+.stack .back { grid-area: 1 / 3 / 2 / 11; }
+.stack .front { grid-area: 2 / 1 / 3 / 9; margin-top: -28%; position: relative; }
+
+.libs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.lib { padding: clamp(2.5rem, 6vw, 4.5rem) max(1.25rem, 4vw); text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; }
+.lib h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+.lib code { margin-top: auto; padding: .6rem 1rem; border-radius: 12px; background: #0d0c0f; color: #fff; font-size: .9rem; max-width: 100%; overflow-wrap: anywhere; }
+.lib:hover h3 { text-decoration: underline; }
+.lib-asynccache { background: #3ee6a0; color: #032016; }
+.lib-alerts { background: #ffd23f; color: #1d1600; }
+
+@media (max-width: 700px) {
+  .trypArt img { aspect-ratio: 4 / 3; }
+}
+
 /* статті */
 .article { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: center; max-width: 820px; }
 .article h2 { margin-top: 3rem; }

@@ -4,6 +4,7 @@ import Layout from '../components/Layout'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import PortfolioGrid from '../components/PortfolioGrid'
+import Projects from '../components/Projects'
 import { useLanguage } from '../contexts/LanguageContext'
 
 export default function Home() {
@@ -64,6 +65,8 @@ export default function Home() {
         </section>
 
         <PortfolioGrid />
+
+        <Projects />
 
         <section id="contact" className="band">
           <div className="wrap side">
