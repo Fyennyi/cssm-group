@@ -1,4 +1,4 @@
-// Вибрані проєкти з відкритим кодом. Тексти описів лежать у public/locales (ключ project-<id>).
+// Featured open-source projects. Descriptions live in public/locales (key project-<id>).
 const github = (path) => `https://github.com/${path}`;
 
 export const featured = {
