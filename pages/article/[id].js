@@ -8,9 +8,9 @@ import { MDXRemote } from 'next-mdx-remote';
 import { MDXProvider } from '@mdx-js/react';
 import { serialize } from 'next-mdx-remote/serialize';
 import Layout from '../../components/Layout';
+import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import { useLanguage } from '../../contexts/LanguageContext';
-import styles from '../../styles/article.module.css';
 import articles from '../../data/articles';
 
 export async function getStaticPaths() {
@@ -48,43 +48,41 @@ export default function Article({ article, mdxSource }) {
       <Head>
         <title>{article.title}</title>
       </Head>
-      <div className={styles.pageContainer}>
-        <div className={styles.articleContainer}>
-          <header className={styles.articleHeader}>
-            <h1 className={styles.articleTitle}>{article.title}</h1>
-            <div className={styles.articleMeta}>
-              {t('article-published', { date: article.date })} | {t('article-author', { author: article.author })}
-            </div>
-          </header>
-
-          <div className={styles.articleContent}>
-            <MDXProvider components={mdxComponents}>
-              <MDXRemote {...mdxSource} />
-            </MDXProvider>
-          </div>
-
-          <div className={styles.articleCategories}>
-            {article.categories.map((category, _index) => (
-              <span key={category} className={styles.categoryTag}>{category}</span>
-            ))}
+      <Header />
+      <main>
+        <div className="pageTitle">
+          <div className="wrap">
+            <h1>{article.title}</h1>
+            <div>{t('article-published', { date: article.date })}. {t('article-author', { author: article.author })}</div>
           </div>
         </div>
 
-        <aside className={styles.sidebarContainer}>
-          <div className={styles.relatedArticles}>
-            <h3>{t('article-related-projects')}</h3>
-            <div className={styles.articleSlider}>
-              {article.relatedProjects.map((project, _index) => (
-                <div key={project.id || project.title} className={styles.sliderItem}>
-                  <NextImage src={`${router.basePath}/img/${project.image}`} alt={project.title} width={400} height={300} style={{ objectFit: 'cover', borderRadius: '8px' }} />
-                  <h4>{project.title}</h4>
+        <article className="band">
+          <div className="wrap article">
+            <MDXProvider components={mdxComponents}>
+              <MDXRemote {...mdxSource} />
+            </MDXProvider>
+            <ul className="tags">
+              {article.categories.map((category) => <li key={category}>{category}</li>)}
+            </ul>
+          </div>
+        </article>
+
+        <aside className="band soft">
+          <div className="wrap">
+            <h2>{t('article-related-projects')}</h2>
+            <div className="grid related">
+              {article.relatedProjects.map((project) => (
+                <div key={project.title} className="card">
+                  <NextImage src={`${router.basePath}/img/${project.image}`} alt={project.title} width={400} height={300} />
+                  <h3>{project.title}</h3>
                   <p>{project.description}</p>
                 </div>
               ))}
             </div>
           </div>
         </aside>
-      </div>
+      </main>
 
       <Footer />
     </Layout>

@@ -2,7 +2,6 @@ import { useRouter } from 'next/router';
 import Head from 'next/head';
 import Layout from '../components/Layout';
 import { useLanguage } from '../contexts/LanguageContext';
-import styles from '../styles/error.module.css';
 
 export default function Custom404() {
   const router = useRouter();
@@ -13,10 +12,10 @@ export default function Custom404() {
       <Head>
         <title>{t('site-title')}</title>
       </Head>
-      <div className={styles.errorContainer}>
-        <h1 className={styles.errorTitle}>{t('article-error-title')}</h1>
-        <p className={styles.errorMessage}>{t('article-error-message')}</p>
-        <button type="button" onClick={() => router.push('/')} className={styles.errorButton}>{t('article-error-button')}</button>
+      <div className="wrap errorPage">
+        <h1>{t('article-error-title')}</h1>
+        <p>{t('article-error-message')}</p>
+        <button type="button" onClick={() => router.push('/')} className="btn">{t('article-error-button')}</button>
       </div>
     </Layout>
   );

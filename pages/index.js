@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useRouter } from 'next/router'
 import Head from 'next/head'
 import Layout from '../components/Layout'
 import Header from '../components/Header'
@@ -9,69 +9,7 @@ import { useLanguage } from '../contexts/LanguageContext'
 export default function Home() {
   const { t } = useLanguage();
 
-  useEffect(() => {
-    const adjustContainerHeight = () => {
-      const container = document.querySelector('.container');
-      if (container) {
-        container.style.height = `${window.innerHeight}px`;
-        if (window.visualViewport && window.visualViewport.height < window.innerHeight) {
-          container.style.height = `${window.visualViewport.height}px`;
-        }
-      }
-    };
-
-    adjustContainerHeight();
-    window.addEventListener('resize', adjustContainerHeight);
-    window.addEventListener('focus', adjustContainerHeight);
-    window.addEventListener('blur', adjustContainerHeight);
-    window.addEventListener('scroll', adjustContainerHeight);
-
-    return () => {
-      window.removeEventListener('resize', adjustContainerHeight);
-      window.removeEventListener('focus', adjustContainerHeight);
-      window.removeEventListener('blur', adjustContainerHeight);
-      window.removeEventListener('scroll', adjustContainerHeight);
-    };
-  }, []);
-
-  useEffect(() => {
-    const smoothScroll = (event) => {
-      event.preventDefault();
-      const target = document.querySelector(event.currentTarget.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    };
-
-    const anchors = document.querySelectorAll('a[href^="#"]');
-    anchors.forEach(anchor => { anchor.addEventListener('click', smoothScroll); });
-
-    return () => {
-      anchors.forEach(anchor => { anchor.removeEventListener('click', smoothScroll); });
-    };
-  }, []);
-
-  useEffect(() => {
-    const handleTouchStart = (event) => {
-      if (event.touches.length > 1) {
-        event.preventDefault();
-      }
-    };
-
-    const handleWheel = (event) => {
-      if (event.ctrlKey) {
-        event.preventDefault();
-      }
-    };
-
-    document.addEventListener('touchstart', handleTouchStart, { passive: false });
-    document.addEventListener('wheel', handleWheel, { passive: false });
-
-    return () => {
-      document.removeEventListener('touchstart', handleTouchStart);
-      document.removeEventListener('wheel', handleWheel);
-    };
-  }, []);
+  const { basePath } = useRouter();
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -87,65 +25,72 @@ export default function Home() {
 
   return (
     <Layout>
-      <div className="container">
-        <Head>
-          <title>{t('site-title')}</title>
-        </Head>
+      <Head>
+        <title>{t('site-title')}</title>
+      </Head>
+      <Header />
 
-        <main>
-          <section id="section1" className="section">
-            <Header />
-            <div className="content">
-              <h1>{t('section1-title')}</h1>
-              <p>{t('section1-subtitle')}</p>
-              <a href="#section2" className="btn">{t('section1-button')}</a>
+      <main>
+        <section className="hero">
+          <div className="wrap">
+            <h1>{t('section1-subtitle')}</h1>
+            <a href="#portfolio" className="btn">{t('section5-title')}</a>
+            <div className="mosaic">
+              <img src={`${basePath}/img/newland_games_komunikatsiya_sotsialni_merezhi.webp`} alt="NewLand Games" />
+              <img src={`${basePath}/img/newland_games_logotipy_varianty.webp`} alt="NewLand Games" />
             </div>
-            <div id="cube1" className="cube"></div>
-          </section>
+          </div>
+        </section>
 
-          <section id="section2" className="section">
-            <div className="content">
-              <h2>{t('section2-title')}</h2>
-              <p>{t('section2-content')}</p>
-            </div>
-            <div id="cube2" className="cube"></div>
-          </section>
+        <section id="about" className="band">
+          <div className="wrap side">
+            <h2>{t('section2-title')}</h2>
+            <p>{t('section2-content')}</p>
+          </div>
+        </section>
 
-          <section id="section4" className="section">
-            <div className="content">
-              <h2>{t('section4-title')}</h2>
-              <ul>
+        <section id="services" className="band deep">
+          <div className="wrap side">
+            <h2>{t('section4-title')}</h2>
+            <div>
+              <ul className="services">
                 {['item1', 'item2', 'item3', 'item4', 'item5'].map((item) => (
                   <li key={item}>{t(`section4-${item}`)}</li>
                 ))}
               </ul>
-              <a href="#section6" className="btn">{t('section4-button')}</a>
+              <a href="#contact" className="btn">{t('section4-button')}</a>
             </div>
-            <div id="cube4" className="cube"></div>
-          </section>
+          </div>
+        </section>
 
-          <PortfolioGrid />
+        <PortfolioGrid />
 
-          <section id="section6" className="section">
-            <div className="content">
+        <section id="contact" className="band">
+          <div className="wrap side">
+            <div>
               <h2>{t('section6-title')}</h2>
               <p>{t('section6-content')}</p>
-              <form className="contactForm" onSubmit={handleSubmit}>
-                <label htmlFor="name">{t('form-name-label')}</label>
-                <input type="text" id="name" name="name" required autocomplete="name" />
-                <label htmlFor="email">{t('form-email-label')}</label>
-                <input type="email" id="email" name="email" required autocomplete="email" />
-                <label htmlFor="message">{t('form-message-label')}</label>
-                <textarea id="message" name="message" rows="4" required autocomplete="off"></textarea>
-                <button type="submit" className="btn">{t('form-submit-button')}</button>
-              </form>
             </div>
-            <div id="cube6" className="cube"></div>
-          </section>
-        </main>
+            <form className="contactForm" onSubmit={handleSubmit}>
+              <div className="form-group">
+                <label htmlFor="name">{t('form-name-label')}</label>
+                <input className="form-control" type="text" id="name" name="name" required autoComplete="name" />
+              </div>
+              <div className="form-group">
+                <label htmlFor="email">{t('form-email-label')}</label>
+                <input className="form-control" type="email" id="email" name="email" required autoComplete="email" />
+              </div>
+              <div className="form-group">
+                <label htmlFor="message">{t('form-message-label')}</label>
+                <textarea className="form-control" id="message" name="message" rows="5" required></textarea>
+              </div>
+              <button type="submit" className="btn">{t('form-submit-button')}</button>
+            </form>
+          </div>
+        </section>
+      </main>
 
-        <Footer />
-      </div>
+      <Footer />
     </Layout>
   )
 }

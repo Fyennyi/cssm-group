@@ -1,5 +1,5 @@
 import { LanguageProvider } from '../contexts/LanguageContext';
-import '../styles/globals.css';
+import '../styles/design.css';
 
 function MyApp({ Component, pageProps }) {
   return (
