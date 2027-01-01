@@ -1,16 +1,13 @@
 /* design.css: однаковий файл для chost-website і cssm-group.
-   Бренд обирається атрибутом <body data-brand="chost|cssm">. */
+   Палітра чорно-біла. */
 @import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&family=Unbounded:wght@500..700&display=swap");
 
 :root {
-  --ink: #1b1642; --paper: #fff; --mist: #f0f1fb; --rule: #d9dbee;
-  --cobalt: #2b35e8; --orange: #ff6726;
-  --brand: var(--cobalt); --on-brand: #fff;
+  --ink: #000; --paper: #fff; --mist: #f2f2f2; --rule: #d6d6d6;
   --display: "Unbounded", "Golos Text", sans-serif;
   --text: "Golos Text", system-ui, sans-serif;
   --round: 24px; --pill: 999px;
 }
-[data-brand="chost"] { --brand: var(--orange); --on-brand: var(--ink); }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -41,11 +38,13 @@ p { margin-bottom: 1rem; max-width: 68ch; }
 /* елементи */
 .btn { display: inline-block; max-width: 100%; padding: .85rem 1.75rem; border: 2px solid var(--ink); border-radius: var(--pill);
   background: var(--ink); color: var(--paper); font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
-.btn:hover { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.btn:hover { background: var(--paper); color: var(--ink); }
+.hero > .wrap > .btn { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.hero > .wrap > .btn:hover { background: var(--ink); color: var(--paper); }
 .card { display: flex; flex-direction: column; align-items: stretch; padding: 1.75rem; border-radius: var(--round); background: var(--paper); color: var(--ink); border: 1px solid var(--rule); }
 .card.featured { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.featured .btn { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-.featured .btn:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.featured .btn { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.featured .btn:hover { background: var(--ink); color: var(--paper); }
 .card .btn { margin-top: auto; }
 .list { list-style: none; margin-bottom: 1.5rem; }
 .list li { padding-block: .65rem; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
@@ -62,7 +61,7 @@ p { margin-bottom: 1rem; max-width: 68ch; }
 .captcha img { border-radius: 14px; }
 
 /* шапка, мова, підвал */
-.siteHeader, .hero, .pageTitle { background: var(--brand); color: var(--on-brand); }
+.siteHeader, .hero, .pageTitle { background: var(--ink); color: var(--paper); }
 .siteHeader .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; padding-block: 1.25rem; }
 .logo { font: 700 1.4rem var(--display); text-decoration: none; }
 .siteHeader nav { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; margin-left: auto; }
@@ -111,7 +110,7 @@ p { margin-bottom: 1rem; max-width: 68ch; }
 .services { list-style: none; margin-bottom: 2rem; }
 .services li { padding-block: 1.25rem; border-top: 1px solid rgb(255 255 255 / .25); font: 500 clamp(1.15rem, 2.4vw, 1.75rem)/1.3 var(--display); }
 .deep .btn { background: var(--paper); border-color: var(--paper); color: var(--ink); }
-.deep .btn:hover { background: var(--orange); border-color: var(--orange); }
+.deep .btn:hover { background: var(--ink); color: var(--paper); }
 .mosaic { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; margin-top: 3.5rem; }
 .mosaic img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--round); }
 .work { display: grid; gap: 1.25rem; margin-bottom: 1.5rem; }
