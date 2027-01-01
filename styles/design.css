@@ -64,7 +64,12 @@ p { margin-bottom: 1rem; max-width: 68ch; }
 .siteHeader, .hero, .pageTitle { background: var(--ink); color: var(--paper); }
 .siteHeader .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; padding-block: 1.25rem; }
 .logo { font: 700 1.4rem var(--display); text-decoration: none; }
-.siteHeader nav { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; margin-left: auto; }
+.siteHeader nav { position: static; inset: auto; display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; width: auto; height: auto; margin: 0 0 0 auto; padding: 0; border: 0; overflow: visible; background: none; color: inherit; }
+.menuToggle, .menuClose { display: none; place-content: center; width: 2.75rem; height: 2.75rem; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.menuToggle span, .menuToggle span::before, .menuToggle span::after { display: block; width: 1.5rem; height: 2px; background: currentColor; }
+.menuToggle span::before, .menuToggle span::after { content: ""; }
+.menuToggle span::before { transform: translateY(-7px); }
+.menuToggle span::after { transform: translateY(5px); }
 .siteHeader nav a { text-decoration: none; }
 .siteHeader nav a:hover, .siteHeader nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .languageSwitcher { position: relative; }
@@ -89,7 +94,7 @@ p { margin-bottom: 1rem; max-width: 68ch; }
 .address-row input[type="text"] { flex: 1 1 14rem; min-width: 0; padding: .6rem 1.5rem; border: 0; border-radius: var(--pill); background: transparent; font: 600 clamp(1.2rem, 3.5vw, 2rem) var(--display); }
 .address-row .btn { flex: 0 0 auto; padding-inline: 2.5rem; }
 .address .prices { margin-top: 1rem; }
-.address .prices strong { margin-right: 1.5rem; }
+.address .prices span { display: inline-block; margin-right: 1.5rem; }
 
 /* хостинг */
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); column-gap: 2rem; list-style: none; margin-top: 3rem; }
@@ -140,8 +145,14 @@ p { margin-bottom: 1rem; max-width: 68ch; }
 
 @media (max-width: 760px) {
   .side, .mosaic { grid-template-columns: minmax(0, 1fr); }
-  .siteHeader nav { order: 3; width: 100%; margin: 0; }
+  .siteHeader .wrap { gap: .75rem; }
   .languageSwitcher { margin-left: auto; }
+  .menuToggle { display: grid; order: 3; margin-right: -.6rem; }
+  .siteHeader nav { display: none; }
+  .siteHeader nav:popover-open { display: flex; position: fixed; inset: 0; flex-flow: column nowrap; gap: 0; width: 100%; height: 100%; margin: 0; padding: 1.25rem; overflow-y: auto; background: var(--ink); color: var(--paper); }
+  .siteHeader nav a { padding-block: 1.1rem; border-bottom: 1px solid rgb(255 255 255 / .25); font: 500 1.35rem var(--display); }
+  .siteHeader nav a[aria-current] { text-underline-offset: 6px; }
+  .menuClose { display: grid; align-self: flex-end; flex: none; margin: -.25rem -.6rem .5rem 0; font-size: 2.25rem; line-height: 1; }
   .address-row { border-radius: var(--round); }
   .address-row .btn { flex: 1 0 100%; }
 }
