@@ -4,7 +4,7 @@ const articles = [
     title: 'Morf Editorial: унікальна айдентика для машиніматорів',
     shortTitle: 'Morf Editorial',
     description: { key: 'portfolio-morf' },
-    isDraft: true,
+    isDraft: false,
     hidden: false,
     date: '19 травня 2024',
     author: 'Команда CSSM Group',
