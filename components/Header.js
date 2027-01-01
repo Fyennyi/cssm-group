@@ -19,7 +19,7 @@ export default function Header() {
         <Link className="logo" href="/">CSSM Group</Link>
         <button type="button" className="menuToggle" popoverTarget="menu" aria-label={t('menu-open')}><span></span></button>
         <nav id="menu" popover="auto" ref={menu}>
-          <button type="button" className="menuClose" popoverTarget="menu" popoverTargetAction="hide" aria-label={t('menu-close')}>×</button>
+          <button type="button" className="menuToggle menuClose" popoverTarget="menu" popoverTargetAction="hide" aria-label={t('menu-close')}><span></span></button>
           <Link onClick={closeMenu} href="/#about">{t('section2-title')}</Link>
           <Link onClick={closeMenu} href="/#services">{t('section4-title')}</Link>
           <Link onClick={closeMenu} href="/#portfolio">{t('section5-title')}</Link>
