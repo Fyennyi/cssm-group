@@ -13,6 +13,16 @@
 html { scroll-behavior: smooth; }
 body { background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 var(--text); overflow-wrap: break-word; }
 ::selection { background: var(--ink); color: var(--paper); }
+.siteHeader ::selection,
+.hero ::selection,
+.pageTitle ::selection,
+.deep ::selection,
+.footerContainer ::selection,
+.cookieNotice ::selection,
+.card.featured ::selection {
+  background: var(--paper);
+  color: var(--ink);
+}
 img, iframe { max-width: 100%; }
 img { height: auto; }
 a { color: inherit; text-underline-offset: 3px; }
