@@ -1,6 +1,7 @@
 const articles = [
   {
     id: 'morf-editorial',
+    cover: 'morf_editorial.webp',
     title: 'Morf Editorial: унікальна айдентика для машиніматорів',
     shortTitle: 'Morf Editorial',
     description: { key: 'portfolio-morf' },
@@ -16,6 +17,7 @@ const articles = [
   },
   {
     id: 'newland-games',
+    cover: 'newland_games.webp',
     title: 'NewLand Games: нова ідентичність для спільноти Minecraft',
     shortTitle: 'NewLand Games',
     description: { key: 'portfolio-newland' },

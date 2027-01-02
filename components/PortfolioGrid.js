@@ -4,11 +4,6 @@ import Link from 'next/link';
 import articles from '../data/articles';
 import { useLanguage } from '../contexts/LanguageContext';
 
-const covers = {
-  'newland-games': 'newland_games_oformlennia_sotsialnykh_merezh.webp',
-  'morf-editorial': 'morf_editorial.webp',
-};
-
 export default function PortfolioGrid() {
   const { t } = useLanguage();
   const { basePath } = useRouter();
@@ -22,7 +17,7 @@ export default function PortfolioGrid() {
         <div className="work">
           {published.filter(item => !item.hidden || expanded).map(item => (
             <Link key={item.id} className="project" href={`/article/${item.id}`}>
-              <img src={`${basePath}/img/${covers[item.id]}`} alt="" />
+              <img src={`${basePath}/img/${item.cover}`} alt="" />
               <div>
                 <h3>{item.shortTitle}</h3>
                 <p>{t(item.description.key)}</p>
