@@ -161,7 +161,7 @@ p { margin-bottom: 1rem; max-width: 68ch; }
 .scene { overflow: hidden; }
 .sceneSplit { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 3rem 4rem; align-items: center; padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 
-.scene-medcore { background: #1f4fe0; }
+.scene-cssm-health { background: #1f4fe0; }
 .stack { display: grid; grid-template-columns: repeat(10, 1fr); }
 .stack img { width: 100%; border-radius: 12px; box-shadow: 0 24px 48px rgb(0 10 60 / .45); }
 .stack .back { grid-area: 1 / 3 / 2 / 11; }

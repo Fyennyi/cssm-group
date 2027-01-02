@@ -16,7 +16,7 @@ export const featured = {
 };
 
 export const projects = [
-  { id: 'medcore', name: 'CSSM Health', url: github('cssm-health') },
+  { id: 'cssm-health', name: 'CSSM Health', url: github('cssm-health') },
   { id: 'asynccache', name: 'Async Cache PHP', url: github('Fyennyi/async-cache-php'), package: 'fyennyi/async-cache-php' },
   { id: 'alerts', name: 'alerts.in.ua PHP', url: github('Fyennyi/alerts-in-ua-php'), package: 'fyennyi/alerts-in-ua-php' },
 ];
