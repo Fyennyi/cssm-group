@@ -59,8 +59,8 @@ export default function Projects() {
         <div className="wrap sceneSplit">
           <div>{text}</div>
           <div className="stack">
-            {shot('medcore-schedule', 'MedCore', 'back', 1400, 788)}
-            {shot('medcore-landing', 'MedCore', 'front', 1400, 788)}
+            {shot('medcore-schedule', 'CSSM Health', 'back', 1400, 788)}
+            {shot('medcore-landing', 'CSSM Health', 'front', 1400, 788)}
           </div>
         </div>
       ))}
